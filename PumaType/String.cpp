@@ -16,7 +16,7 @@ namespace PumaType
 		packedValues = {};
 	}
 
-	// Constructs a String from raw UTF‑8 bytes and explicit length in bytes.
+	// Constructs a String from cstr and explicit length in bytes.
 	String::String(const char* data, size_t dataSize) noexcept
 		: String(reinterpret_cast<const uint8_t*>(data), dataSize)
 	{
@@ -42,7 +42,7 @@ namespace PumaType
 			if (dataSize > 0)
 			{
 				// Copy the string data into the codeUnits array.
-				memcpy(shortStr.codeUnits, data, dataSize);
+				memcpy_s(shortStr.codeUnits, sizeof(shortStr.codeUnits), data, dataSize);
 			}
 		}
 		else
@@ -51,18 +51,15 @@ namespace PumaType
 			if (buf != nullptr)
 			{
 				// Copy the string data into the newly allocated buffer.
-				memcpy(buf, data, dataSize);
+				memcpy_s(buf, dataSize, data, dataSize);
 				longStr.ptr = buf;
 				// Set as long string with ownership.
 				longStr.tag = LONG_OWNER_FLAG;
 				// Store the string size in bytes.
 				longStr.strSize = static_cast<uint32_t>(dataSize);
 			}
-			else
-			{
-				// Allocation failed: fallback to empty string (no heap allocation).
-				packedValues = {};
-			}
+			// else failed to allocate string
+			//     already initialized to empty string, so no need to do anything.
 		}
 	}
 
@@ -132,7 +129,7 @@ namespace PumaType
 			if (stringSize > 0)
 			{
 				// append the other string data into the codeUnits array starting at one beyond the current size.
-				memcpy(shortStr.codeUnits + Size(), other.shortStr.codeUnits, other.Size());
+				memcpy_s(shortStr.codeUnits + Size(), sizeof(shortStr.codeUnits) - Size(), other.shortStr.codeUnits, other.Size());
 			}
 			else
 			{
@@ -151,9 +148,9 @@ namespace PumaType
 				if (newBuf != nullptr)
 				{
 					// Copy the existing string data into the new buffer.
-					memcpy(newBuf, longStr.ptr, Size());
+					memcpy_s(newBuf, stringSize, longStr.ptr, Size());
 					// Append the other string data into the new buffer.
-					memcpy(newBuf + Size(), other.ToUTF8(), other.Size());
+					memcpy_s(newBuf + Size(), stringSize - Size(), other.ToUTF8(), other.Size());
 					// Free the old buffer.
 					delete[] longStr.ptr;
 					// Update the pointer and size.
@@ -169,9 +166,9 @@ namespace PumaType
 				if (buf != nullptr)
 				{
 					// Copy the existing string data into the new buffer.
-					memcpy(buf, ToUTF8(), Size());
+					memcpy_s(buf, stringSize, ToUTF8(), Size());
 					// Append the other string data into the new buffer.
-					memcpy(buf + Size(), other.ToUTF8(), other.Size());
+					memcpy_s(buf + Size(), stringSize - Size(), other.ToUTF8(), other.Size());
 					longStr.ptr = buf;
 					longStr.tag = LONG_OWNER_FLAG;
 					longStr.strSize = static_cast<uint32_t>(stringSize);

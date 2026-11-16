@@ -78,11 +78,16 @@ namespace PumaType
 
     private:
         // Layout (private)
+		//   Short string: 15 bytes for code units + 1 byte for tag (length and flags)
+		//   A UTF-8 code unit is 1 byte, so short strings can store 3 to 15 characters.
         struct { uint8_t tag; uint8_t codeUnits[15]; } shortStr;
 
     #if INTPTR_MAX == INT64_MAX
+		//   Long string: 1 byte tag + 3 bytes reserved + 4 bytes for string size + 8 bytes for pointer (on 64-bit systems)
+		//   The tag byte contains flags for long string and ownership, and the string size is stored in bytes.
         struct { uint8_t tag; uint8_t reserved[3]; uint32_t strSize; const uint8_t* ptr; } longStr;
     #elif INTPTR_MAX == INT32_MAX
+		//   Long string: 1 byte tag + 3 bytes reserved + 4 bytes for string size + 4 bytes for pointer (on 32-bit systems)
         struct { uint8_t tag; uint8_t reserved[3]; uint32_t strSize; uint32_t reserved2; const uint8_t* ptr; } longStr;
     #else
     #error Unsupported pointer size
