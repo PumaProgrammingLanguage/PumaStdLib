@@ -63,12 +63,11 @@ namespace PumaType
 		}
 	}
 
-	String::String(String& source, bool moveOwner) noexcept
+	String::String(String& source, bool moveOwner = false) noexcept
 		: String()
 	{
 		// Copy the source string's data into this string.
 		packedValues = source.packedValues;
-		SetBorrower();
 
 		// check if we should transfer ownership
 		if(moveOwner && source.isLongOwner())
@@ -79,6 +78,10 @@ namespace PumaType
 			// Set this string as the new owner of the data.
 			SetOwner();
 		}
+		else
+		{
+			SetBorrower();
+		}
 	}
 
 	// Constructs a String from a PumaType::Character.
@@ -86,8 +89,7 @@ namespace PumaType
 		: String()
 	{
 		packedValues = ch.ToString().packedValues;
-		// If the temporary String was a long owner, we need to set this String as an owner as well.
-		SetOwner();
+		// Note: Character::ToString() returns a String, which will be a short string. Zero to four bytes.
 	}
 
 	String::~String() noexcept
@@ -139,7 +141,7 @@ namespace PumaType
 			// Update the length after copying so Size() still gives the original append offset.
 			shortStr.tag = static_cast<uint8_t>(stringSize & LENGTH_MASK);
 		}
-		else
+		else // long string: allocate a new buffer for the concatenated result.
 		{
 			if (isLongOwner())
 			{
