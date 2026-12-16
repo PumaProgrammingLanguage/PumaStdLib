@@ -65,17 +65,6 @@ namespace PumaType
         // get variable size - number of bytes used to store the variable
         size_t SizeVar() const noexcept;
 
-        // iterator range support - now returns StringIterator
-		// First() returns an iterator to the first UTF-8 code unit of the string.
-        StringIterator First() const noexcept;
-		// Last() returns an iterator to the first UTF-8 code unit of the last character in the string 
-        // (or an invalid iterator if the string is empty or malformed).
-        StringIterator Last() const noexcept;
-		// Next() returns an iterator to the first UTF-8 code unit of the next character after the current iterator
-        StringIterator Next(const StringIterator& current) const noexcept;
-		// Previous() returns an iterator to the first UTF-8 code unit of the previous character before the current iterator
-        StringIterator Previous(const StringIterator& current) const noexcept;
-
     private:
         // Layout (private)
 		//   Short string: 15 bytes for code units + 1 byte for tag (length and flags)

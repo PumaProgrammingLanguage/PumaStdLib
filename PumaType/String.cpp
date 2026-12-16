@@ -63,7 +63,7 @@ namespace PumaType
 		}
 	}
 
-	String::String(String& source, bool moveOwner = false) noexcept
+	String::String(String& source, bool moveOwner) noexcept
 		: String()
 	{
 		// Copy the source string's data into this string.
@@ -290,69 +290,4 @@ namespace PumaType
 		// Create a new String with the same content as this one (copy constructor semantics).
 		return String(*this);
 	}
-
-	// Iterator support: first code unit.
-	StringIterator String::First() const noexcept
-	{
-		return StringIterator(*this);
-	}
-
-	// Iterator support: iterator to first byte of last UTF‑8 character (or invalid if empty/malformed).
-	StringIterator String::Last() const noexcept
-	{
-	    const uint8_t* first = (const uint8_t*)ToUTF8();
-	    const size_t size  = Size();
-
-	    if (size == 0 || first == nullptr)
-	    {
-	        return StringIterator();
-	    }
-
-	    const uint8_t* p = first + size;
-
-	    while (p > first)
-	    {
-	        --p;
-	        const uint8_t byte = *p;
-
-	        if ((byte & 0xC0u) != 0x80u)
-	        {
-	            return StringIterator(p, first);
-	        }
-	    }
-
-	    // malformed; no valid leading byte found
-	    return StringIterator();
-	}
-
-	// Iterator support: advance to the next UTF‑8 code point.
-	StringIterator String::Next(const StringIterator& current) const noexcept
-	{
-		if (!current.IsValid())
-		{
-			return StringIterator();
-		}
-
-		// Copy, then advance one UTF‑8 character.
-		StringIterator nextIt = current;
-		++nextIt;
-
-		return nextIt;
-	}
-
-	// Iterator support: move to the previous UTF‑8 code point.
-	StringIterator String::Previous(const StringIterator& current) const noexcept
-	{
-		if (!current.IsValid())
-		{
-			return StringIterator();
-		}
-
-		// Copy and move back one UTF‑8 character using the iterator's operator--().
-		StringIterator prevIt = current;
-		--prevIt;
-
-		return prevIt;
-	}
-
 } // namespace PumaType
