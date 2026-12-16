@@ -80,7 +80,9 @@ copy /Y "$(TargetPath)" "$(USERPROFILE)\Puma\lib\$(Platform)\$(Configuration)\"
 if not exist "$(USERPROFILE)\Puma\include\PumaType\" mkdir "$(USERPROFILE)\Puma\include\PumaType"
 copy /Y "$(ProjectDir)Character.hpp" "$(USERPROFILE)\Puma\include\PumaType\"
 copy /Y "$(ProjectDir)String.hpp" "$(USERPROFILE)\Puma\include\PumaType\"
-copy /Y "$(ProjectDir)StringIterator.hpp" "$(USERPROFILE)\Puma\include\PumaType\"</Command>
+copy /Y "$(ProjectDir)StringIterator.hpp" "$(USERPROFILE)\Puma\include\PumaType\"
+copy /Y "$(ProjectDir)Utf8CodePointIterator.hpp" "$(USERPROFILE)\Puma\include\PumaType\"
+copy /Y "$(ProjectDir)Utf8CodePoints.hpp" "$(USERPROFILE)\Puma\include\PumaType\"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
@@ -157,6 +159,8 @@ copy /Y "$(ProjectDir)StringIterator.hpp" "$(USERPROFILE)\Puma\include\PumaType\
     <ClInclude Include="pch.h" />
     <ClInclude Include="String.hpp" />
     <ClInclude Include="StringIterator.hpp" />
+    <ClInclude Include="Utf8CodePointIterator.hpp" />
+    <ClInclude Include="Utf8CodePoints.hpp" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Character.cpp" />
@@ -168,8 +172,12 @@ copy /Y "$(ProjectDir)StringIterator.hpp" "$(USERPROFILE)\Puma\include\PumaType\
     </ClCompile>
     <ClCompile Include="String.cpp" />
     <ClCompile Include="StringIterator.cpp" />
+    <ClCompile Include="Utf8CodePointIterator.cpp" />
+    <ClCompile Include="Utf8CodePoints.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
 </Project>
+
+
