@@ -53,7 +53,6 @@ namespace PumaConsole
             return;
         }
 
-        // Add Ptr() method to StringIterator if not present
         cout.write(reinterpret_cast<const char*>(str.ToUTF8()), strSize);
     }
 

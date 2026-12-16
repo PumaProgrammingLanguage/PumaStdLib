@@ -4,7 +4,6 @@
 #pragma once
 
 #include "Character.hpp"
-#include "StringIterator.hpp"
 #include "Utf8CodePointIterator.hpp"
 #include <cstdint>
 #include <cstddef>
