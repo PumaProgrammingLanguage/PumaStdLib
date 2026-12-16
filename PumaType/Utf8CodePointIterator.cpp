@@ -3,18 +3,23 @@
 
 namespace PumaType
 {
+	namespace
+	{
+		const uint8_t replacementCharacter[] = { 0xEFu, 0xBFu, 0xBDu };
+	}
+
 	Utf8CodePointIterator::Utf8CodePointIterator(const char* cur, const char* end) noexcept
 		: cur_(cur), end_(end)
 	{
 	}
 
-	char32_t Utf8CodePointIterator::operator*() const noexcept
+	Character Utf8CodePointIterator::operator*() const noexcept
 	{
 		if (cur_ == nullptr || cur_ >= end_) {
-			return U'\uFFFD';
+			return Character(replacementCharacter);
 		}
 
-		return decode_at(cur_, end_).cp;
+		return decode_at(cur_, end_).character;
 	}
 
 	Utf8CodePointIterator& Utf8CodePointIterator::operator++() noexcept
@@ -45,14 +50,14 @@ namespace PumaType
 	Utf8CodePointIterator::Decoded Utf8CodePointIterator::decode_at(const char* p, const char* end) noexcept
 	{
 		if (p == nullptr || p >= end) {
-			return { U'\uFFFD', 0 };
+			return { Character(replacementCharacter), 0 };
 		}
 
 		const std::size_t avail = static_cast<std::size_t>(end - p);
 		const unsigned char b0 = static_cast<unsigned char>(p[0]);
 
 		if ((b0 & 0x80u) == 0u) {
-			return { static_cast<char32_t>(b0), 1 };
+			return { Character(reinterpret_cast<const uint8_t*>(p)), 1 };
 		}
 
 		if ((b0 & 0xE0u) == 0xC0u && avail >= 2) {
@@ -60,7 +65,7 @@ namespace PumaType
 			if ((b1 & 0xC0u) == 0x80u) {
 				const char32_t cp = ((b0 & 0x1Fu) << 6) | (b1 & 0x3Fu);
 				if (cp >= 0x80) {
-					return { cp, 2 };
+					return { Character(reinterpret_cast<const uint8_t*>(p)), 2 };
 				}
 			}
 		}
@@ -73,7 +78,7 @@ namespace PumaType
 					| ((b1 & 0x3Fu) << 6)
 					| (b2 & 0x3Fu);
 				if (cp >= 0x800 && !(cp >= 0xD800 && cp <= 0xDFFF)) {
-					return { cp, 3 };
+					return { Character(reinterpret_cast<const uint8_t*>(p)), 3 };
 				}
 			}
 		}
@@ -88,11 +93,11 @@ namespace PumaType
 					| ((b2 & 0x3Fu) << 6)
 					| (b3 & 0x3Fu);
 				if (cp >= 0x10000 && cp <= 0x10FFFF) {
-					return { cp, 4 };
+					return { Character(reinterpret_cast<const uint8_t*>(p)), 4 };
 				}
 			}
 		}
 
-		return { U'\uFFFD', 1 };
+		return { Character(replacementCharacter), 1 };
 	}
 }

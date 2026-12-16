@@ -3,6 +3,7 @@
 
 #pragma once
 
+#include "Character.hpp"
 #include <cstddef>
 #include <cstdint>
 #include <iterator>
@@ -13,15 +14,15 @@ namespace PumaType
 	{
 	public:
 		using iterator_category = std::forward_iterator_tag;
-		using value_type = char32_t;
+		using value_type = Character;
 		using difference_type = std::ptrdiff_t;
-		using pointer = const char32_t*;
-		using reference = char32_t;
+		using pointer = const Character*;
+		using reference = Character;
 
 		Utf8CodePointIterator() = default;
 		Utf8CodePointIterator(const char* cur, const char* end) noexcept;
 
-		char32_t operator*() const noexcept;
+		Character operator*() const noexcept;
 		Utf8CodePointIterator& operator++() noexcept;
 		Utf8CodePointIterator operator++(int) noexcept;
 		bool operator==(const Utf8CodePointIterator& other) const noexcept;
@@ -33,7 +34,7 @@ namespace PumaType
 
 		struct Decoded
 		{
-			char32_t cp;
+			Character character;
 			std::ptrdiff_t bytes;
 		};
 
