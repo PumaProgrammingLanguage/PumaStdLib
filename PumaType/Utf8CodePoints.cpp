@@ -3,7 +3,7 @@
 
 namespace PumaType
 {
-    Utf8CodePoints::Utf8CodePoints(std::string_view sv) noexcept
+    Utf8CodePoints::Utf8CodePoints(std::basic_string_view<uint8_t> sv) noexcept
         : sv_(sv)
     {
     }

@@ -261,6 +261,18 @@ namespace PumaType
 			: static_cast<size_t>(longStr.strSize);
 	}
 
+	Utf8CodePointIterator String::begin() const noexcept
+	{
+		const uint8_t* data = ToUTF8();
+		return Utf8CodePointIterator(data, data + Size());
+	}
+
+	Utf8CodePointIterator String::end() const noexcept
+	{
+		const uint8_t* end = ToUTF8() + Size();
+		return Utf8CodePointIterator(end, end);
+	}
+
 	size_t String::SizeVar() const noexcept
 	{
 		return sizeof(String);

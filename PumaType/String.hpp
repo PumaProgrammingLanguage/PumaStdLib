@@ -5,6 +5,7 @@
 
 #include "Character.hpp"
 #include "StringIterator.hpp"
+#include "Utf8CodePointIterator.hpp"
 #include <cstdint>
 #include <cstddef>
 #include <cstring>
@@ -62,6 +63,8 @@ namespace PumaType
         uint32_t Length() const noexcept;
         // get str size - length in bytes
         size_t Size() const noexcept;
+        Utf8CodePointIterator begin() const noexcept;
+        Utf8CodePointIterator end() const noexcept;
         // get variable size - number of bytes used to store the variable
         size_t SizeVar() const noexcept;
 

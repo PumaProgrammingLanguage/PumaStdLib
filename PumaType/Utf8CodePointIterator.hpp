@@ -20,7 +20,7 @@ namespace PumaType
 		using reference = Character;
 
 		Utf8CodePointIterator() = default;
-		Utf8CodePointIterator(const char* cur, const char* end) noexcept;
+		Utf8CodePointIterator(const uint8_t* cur, const uint8_t* end) noexcept;
 
 		Character operator*() const noexcept;
 		Utf8CodePointIterator& operator++() noexcept;
@@ -29,8 +29,8 @@ namespace PumaType
 		bool operator!=(const Utf8CodePointIterator& other) const noexcept;
 
 	private:
-		const char* cur_ = nullptr;
-		const char* end_ = nullptr;
+		const uint8_t* cur_ = nullptr;
+		const uint8_t* end_ = nullptr;
 
 		struct Decoded
 		{
@@ -38,7 +38,7 @@ namespace PumaType
 			std::ptrdiff_t bytes;
 		};
 
-		static Decoded decode_at(const char* p, const char* end) noexcept;
+		static Decoded decode_at(const uint8_t* p, const uint8_t* end) noexcept;
 	};
 }
 
