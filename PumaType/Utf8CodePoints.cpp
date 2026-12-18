@@ -10,11 +10,13 @@ namespace PumaType
 
     Utf8CodePointIterator Utf8CodePoints::begin() const noexcept
     {
-        return Utf8CodePointIterator(sv_.data(), sv_.data() + sv_.size());
+        const uint8_t* end = sv_.empty() ? sv_.data() : sv_.data() + sv_.size();
+        return Utf8CodePointIterator(sv_.data(), end);
     }
 
     Utf8CodePointIterator Utf8CodePoints::end() const noexcept
     {
-        return Utf8CodePointIterator(sv_.data() + sv_.size(), sv_.data() + sv_.size());
+        const uint8_t* end = sv_.empty() ? sv_.data() : sv_.data() + sv_.size();
+        return Utf8CodePointIterator(end, end);
     }
 }

@@ -7,8 +7,8 @@ its iterators. `size()` counts bytes; `Utf8CharView::length()` counts elements,
 including embedded NUL bytes. An individual NUL character has `length() == 0`
 and `size() == 1`.
 
-These types group bytes according to the leading byte, not UTF-8 validity:
-continuation and `11111xxx` bytes are single-byte elements, and a truncated
-sequence advances one byte at a time. Truncated elements retain their original
-byte and report a size of one. Use the existing code-point iterator when UTF-8
-validation and replacement characters are needed.
+Both UTF-8 iterators validate complete sequences and replace each maximal
+subpart of an ill-formed sequence with U+FFFD, following Unicode's recommended
+substitution practice. Iteration resumes immediately after the maximal subpart
+and does not modify the underlying bytes. `Utf8CharView::length()` and
+`String::Length()` count the resulting elements, including replacements.

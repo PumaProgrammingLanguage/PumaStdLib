@@ -22,10 +22,46 @@ namespace PumaType
 		1
 	};
 
+	namespace detail
+	{
+		struct Utf8DecodeResult
+		{
+			std::size_t consumed;
+			bool valid;
+		};
+
+		template<typename Byte>
+		constexpr Utf8DecodeResult decodeUtf8(const Byte* cur, const Byte* end) noexcept
+		{
+			if (cur == end) return { 0, false };
+			const auto first = static_cast<unsigned char>(cur[0]);
+			if (first < 0x80) return { 1, true };
+			std::size_t size = 0;
+			if (first >= 0xC2 && first <= 0xDF) size = 2;
+			else if (first >= 0xE0 && first <= 0xEF) size = 3;
+			else if (first >= 0xF0 && first <= 0xF4) size = 4;
+			else return { 1, false };
+			const std::size_t available = static_cast<std::size_t>(end - cur);
+			if (available == 1) return { 1, false };
+			const auto second = static_cast<unsigned char>(cur[1]);
+			if (second < 0x80 || second > 0xBF ||
+				(first == 0xE0 && second < 0xA0) ||
+				(first == 0xED && second > 0x9F) ||
+				(first == 0xF0 && second < 0x90) ||
+				(first == 0xF4 && second > 0x8F)) return { 1, false };
+			for (std::size_t i = 2; i < size; ++i) {
+				if (i == available) return { i, false };
+				const auto byte = static_cast<unsigned char>(cur[i]);
+				if (byte < 0x80 || byte > 0xBF) return { i, false };
+			}
+			return { size, true };
+		}
+	}
+
 	struct Utf8Char
 	{
 		char bytes[4] = { 0, 0, 0, 0 };
-		// Set by the iterator when a leading byte is truncated at the end of a view.
+		// Retained for compatibility with manually constructed values.
 		bool truncated = false;
 
 		constexpr std::size_t size() const noexcept
@@ -85,11 +121,10 @@ namespace PumaType
 			Utf8Char out{};
 			if (cur_ == end_) return out;
 
-			const std::size_t n = next_size();
-			for (std::size_t i = 0; i < n; ++i) out.bytes[i] = cur_[i];
-			if (n != utf8char_size_table[static_cast<unsigned char>(cur_[0]) >> 3]) {
-				out.truncated = true;
-			}
+			const auto decoded = detail::decodeUtf8(cur_, end_);
+			if (!decoded.valid) return Utf8Char{ { '\xEF', '\xBF', '\xBD', 0 } };
+			for (std::size_t i = 0; i < decoded.consumed; ++i)
+				out.bytes[i] = cur_[i];
 			return out;
 		}
 
@@ -114,8 +149,7 @@ namespace PumaType
 	private:
 		constexpr std::size_t next_size() const noexcept
 		{
-			const std::size_t n = utf8char_size_table[static_cast<unsigned char>(*cur_) >> 3];
-			return n > static_cast<std::size_t>(end_ - cur_) ? 1 : n;
+			return detail::decodeUtf8(cur_, end_).consumed;
 		}
 
 		const char* cur_ = nullptr;

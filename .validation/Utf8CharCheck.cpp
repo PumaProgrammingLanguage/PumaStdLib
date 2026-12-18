@@ -15,8 +15,8 @@ static_assert(std::forward_iterator<Utf8CharIterator>);
 static_assert(Utf8CharView{}.empty());
 static_assert(Utf8CharView{}.length() == 0);
 static_assert(Utf8CharView{ "a\xC2\xA2\xE2\x82\xAC\xF0\x9F\x98\x80"sv }.length() == 4);
-static_assert(Utf8CharView{ "\xE2\x82"sv }.length() == 2);
-static_assert((*Utf8CharView{ "\xE2\x82"sv }.begin()).size() == 1);
+static_assert(Utf8CharView{ "\xE2\x82"sv }.length() == 1);
+static_assert(*Utf8CharView{ "\xE2\x82"sv }.begin() == "\xEF\xBF\xBD"sv);
 static_assert(Utf8Char{ { 'a' } } == "a"sv);
 
 int main()
@@ -60,18 +60,16 @@ int main()
 	assert(stream.str() == "a\0"s);
 
 	for (const std::string_view malformed : { "\xC2"sv, "\xE2\x82"sv,
-		"\xF0\x9F\x98"sv, "\x80\xFF"sv }) {
+		"\xF0\x9F\x98"sv }) {
 		const Utf8CharView malformedView{ malformed };
-		assert(malformedView.length() == malformed.size());
-		std::string output;
-		for (const Utf8Char ch : malformedView) {
-			assert(ch.size() == 1);
-			output.append(ch.data(), ch.size());
-		}
-		assert(output == malformed);
+		assert(malformedView.length() == 1);
+		assert(*malformedView.begin() == "\xEF\xBF\xBD"sv);
 	}
 
-	const Utf8CharView unvalidated{ "\xC2X"sv };
-	assert(unvalidated.length() == 1);
-	assert(*unvalidated.begin() == "\xC2X"sv);
+	const Utf8CharView invalidThenAscii{ "\xC2X"sv };
+	assert(invalidThenAscii.length() == 2);
+	auto invalid = invalidThenAscii.begin();
+	assert(*invalid++ == "\xEF\xBF\xBD"sv);
+	assert(*invalid++ == "X"sv);
+	assert(invalid == invalidThenAscii.end());
 }

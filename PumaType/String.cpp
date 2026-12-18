@@ -240,17 +240,10 @@ namespace PumaType
 	uint32_t String::Length() const noexcept
 	{
 		uint32_t charCount = 0;
-		const uint8_t* ptr = isShort() ? shortStr.codeUnits : longStr.ptr;
-		const size_t strSize = Size();
-
-		for (size_t i = 0; i < strSize; )
+		for (auto it = begin(); it != end(); ++it)
 		{
-			const uint8_t c = ptr[i];
-			const uint8_t charSize = Character::GetCharSize(c);
-			i += charSize;
 			++charCount;
 		}
-
 		return charCount;
 	}
 
