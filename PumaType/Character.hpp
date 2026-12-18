@@ -32,12 +32,12 @@ namespace PumaType
         // Return string that is not NUL-terminated; use Size() to determine the length in bytes.
         const uint8_t* ToUTF8() const noexcept;
 
-		// Returns the number of bytes in the UTF‑8 code unit sequence stored in this Character.
-        const uint8_t GetCharSize() const noexcept;
+		// Returns the number of bytes in the UTF‑8 code unit sequence stored in Character.
+		const uint8_t Size() const noexcept;
 
-        // Returns the number of bytes in the UTF‑8 code unit sequence starting with 'c'.
-        // Invalid leading bytes and continuation bytes return 1.
-        static const uint8_t GetCharSize(const uint8_t c)  noexcept;
+		// Returns the number of bytes in the UTF‑8 code unit sequence starting with 'c'.
+		// Invalid leading bytes and continuation bytes return 1.
+		static const uint8_t Size(const uint8_t c)  noexcept;
 
     private:
         // Raw 4-byte representation (e.g., UTF-8 bytes)

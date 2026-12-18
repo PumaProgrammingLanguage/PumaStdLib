@@ -24,8 +24,8 @@ static void check(std::string_view input, std::initializer_list<std::string_view
 		assert((*charIt).view() == value);
 		const Character stringChar = *stringIt;
 		const Character pointChar = *pointIt;
-		assert(std::string_view(reinterpret_cast<const char*>(stringChar.ToUTF8()), stringChar.GetCharSize()) == value);
-		assert(std::string_view(reinterpret_cast<const char*>(pointChar.ToUTF8()), pointChar.GetCharSize()) == value);
+		assert(std::string_view(reinterpret_cast<const char*>(stringChar.ToUTF8()), stringChar.Size()) == value);
+		assert(std::string_view(reinterpret_cast<const char*>(pointChar.ToUTF8()), pointChar.Size()) == value);
 		++charIt;
 		++stringIt;
 		++pointIt;

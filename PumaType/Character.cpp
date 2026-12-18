@@ -38,7 +38,7 @@ namespace PumaType
 			return;
 		}
 
-		const uint8_t charSize = GetCharSize(data[0]); // 1..4
+		const uint8_t charSize = Size(data[0]); // 1..4
 
 		// Copy up to 4 bytes from the input data into the codeUnits array.
 		memcpy_s(codeUnits, sizeof(codeUnits), data, charSize);
@@ -57,7 +57,7 @@ namespace PumaType
 
 	String Character::ToString() const noexcept
 	{
-		const uint8_t charSize = GetCharSize(codeUnits[0]); // 1..4
+		const uint8_t charSize = Size(codeUnits[0]); // 1..4
 		return String(codeUnits, charSize);
 	}
 
@@ -70,12 +70,12 @@ namespace PumaType
 		return codeUnits;
 	}
 
-	const uint8_t Character::GetCharSize() const noexcept
+	const uint8_t Character::Size() const noexcept
 	{
 		return UTF8CharSizeLookup[codeUnits[0] >> 3];
 	}
 
-	const uint8_t Character::GetCharSize(const uint8_t c) noexcept
+	const uint8_t Character::Size(const uint8_t c) noexcept
 	{
 		return UTF8CharSizeLookup[c >> 3];
 	}
