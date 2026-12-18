@@ -80,6 +80,7 @@ copy /Y "$(TargetPath)" "$(USERPROFILE)\Puma\lib\$(Platform)\$(Configuration)\"
 if not exist "$(USERPROFILE)\Puma\include\PumaType\" mkdir "$(USERPROFILE)\Puma\include\PumaType"
 copy /Y "$(ProjectDir)Character.hpp" "$(USERPROFILE)\Puma\include\PumaType\"
 copy /Y "$(ProjectDir)String.hpp" "$(USERPROFILE)\Puma\include\PumaType\"
+copy /Y "$(ProjectDir)Utf8Char.hpp" "$(USERPROFILE)\Puma\include\PumaType\"
 copy /Y "$(ProjectDir)Utf8CodePointIterator.hpp" "$(USERPROFILE)\Puma\include\PumaType\"
 copy /Y "$(ProjectDir)Utf8CodePoints.hpp" "$(USERPROFILE)\Puma\include\PumaType\"</Command>
     </PostBuildEvent>
@@ -157,6 +158,7 @@ copy /Y "$(ProjectDir)Utf8CodePoints.hpp" "$(USERPROFILE)\Puma\include\PumaType\
     <ClInclude Include="framework.h" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="String.hpp" />
+    <ClInclude Include="Utf8Char.hpp" />
     <ClInclude Include="Utf8CodePointIterator.hpp" />
     <ClInclude Include="Utf8CodePoints.hpp" />
   </ItemGroup>
