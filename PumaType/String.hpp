@@ -62,7 +62,9 @@ namespace PumaType
         uint32_t Length() const noexcept;
         // get str size - length in bytes
         size_t Size() const noexcept;
+		// used in for loop iteration - returns an iterator to the first code point in the string
         Utf8CodePointIterator begin() const noexcept;
+		// used in for loop iteration - returns an iterator to one past the last code point in the string
         Utf8CodePointIterator end() const noexcept;
         // get variable size - number of bytes used to store the variable
         size_t SizeVar() const noexcept;

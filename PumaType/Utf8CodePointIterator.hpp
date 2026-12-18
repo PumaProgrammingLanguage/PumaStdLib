@@ -35,7 +35,7 @@ namespace PumaType
 		struct Decoded
 		{
 			Character character;
-			std::ptrdiff_t bytes;
+			std::ptrdiff_t size;
 		};
 
 		static Decoded decode_at(const uint8_t* p, const uint8_t* end) noexcept;

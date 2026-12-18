@@ -26,7 +26,7 @@ namespace PumaType
 	Utf8CodePointIterator& Utf8CodePointIterator::operator++() noexcept
 	{
 		if (cur_ != nullptr && cur_ < end_) {
-			cur_ += decode_at(cur_, end_).bytes;
+			cur_ += decode_at(cur_, end_).size;
 		}
 		return *this;
 	}
