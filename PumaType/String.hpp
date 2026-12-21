@@ -105,7 +105,7 @@ namespace PumaType
     #error Unsupported pointer size
     #endif
         // copy or zero the union
-        struct { uint64_t firstHalf; uint64_t secondHalf; } packedStringUnion;
+        struct { uint64_t firstHalf; uint64_t secondHalf; } packedString;
 
         // Masks (private) - UPPER_CASE
         static constexpr uint8_t SHORT_MASK  = 0x80;

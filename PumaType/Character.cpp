@@ -40,17 +40,17 @@ namespace PumaType
 	}
 
 	Character::Character() noexcept
-		: packedCodeUnits(0U)
+		: packedCharacter(0U)
 	{
 	}
 
 	Character::Character(const Character& source) noexcept
-		: packedCodeUnits(source.packedCodeUnits)
+		: packedCharacter(source.packedCharacter)
 	{
 	}
 
 	Character::Character(const uint8_t* data) noexcept
-	: packedCodeUnits(0U)
+	: packedCharacter(0U)
 	{
 		if (data == nullptr)
 		{
@@ -69,7 +69,7 @@ namespace PumaType
 	{
 		if (this != &source)
 		{
-			packedCodeUnits = source.packedCodeUnits;
+			packedCharacter = source.packedCharacter;
 		}
 		return *this;
 	}

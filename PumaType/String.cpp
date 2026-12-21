@@ -30,7 +30,7 @@ namespace PumaType
 	String::String() noexcept
 	{
 		// Initialize the union to represent an empty string (short string with length 0).
-		packedStringUnion = {};
+		packedString = {};
 	}
 
 	// Constructs a String from cstr and explicit length in bytes.
@@ -85,7 +85,7 @@ namespace PumaType
 		: String()
 	{
 		// Copy the source string's data into this string.
-		packedStringUnion = source.packedStringUnion;
+		packedString = source.packedString;
 
 		// check if we should transfer ownership
 		if(moveOwner && source.isLongOwner())
@@ -106,7 +106,7 @@ namespace PumaType
 	String::String(const PumaType::Character& ch) noexcept
 		: String()
 	{
-		packedStringUnion = ch.ToString().packedStringUnion;
+		packedString = ch.ToString().packedString;
 		// Note: Character::ToString() returns a String, which will be a short string. Zero to four bytes.
 	}
 
@@ -127,7 +127,7 @@ namespace PumaType
 		// Release current resources before copying new data.
 		release();
 		// Copy the source string's data into this string.
-		packedStringUnion = source.packedStringUnion;
+		packedString = source.packedString;
 		// String assignments doesn't transfer ownership.
 		if (isLongOwner())
 		{
@@ -319,7 +319,7 @@ namespace PumaType
 			delete[] longStr.ptr;
 		}
 
-		packedStringUnion = {};
+		packedString = {};
 	}
 
 	// Returns a new String that is a copy of this String.

@@ -58,15 +58,15 @@ namespace PumaType
 		// Invalid leading bytes and continuation bytes return 1.
 		static const uint8_t Size(const uint8_t c)  noexcept;
 
-    private:
-        // Raw 4-byte representation (e.g., UTF-8 bytes)
-        uint8_t  codeUnits[4];
+	private:
+		// Raw 4-byte representation (e.g., UTF-8 bytes)
+		uint8_t  codeUnits[4];
 		// Packed 32-bit representation of the same 4 bytes
 		//     Don't assume that the compiler will pack the bytes in the same order as codeUnits.
 		//     Use the codeUnits array for proper byte order and indexing.
-		//     Use the packedCodeUnits for fast copying.
-		uint32_t packedCodeUnits;
-    };
+		//     Use the packedCharacter for fast copying.
+		uint32_t packedCharacter;
+	};
 } // namespace PumaType
 
 #endif // PUMA_TYPE_CHARACTER_HPP
