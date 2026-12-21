@@ -1,5 +1,22 @@
-// PumaType.cpp : Defines the functions for the static library.
+// PumaType.String : Defines a string type for the Puma programming language.
 //
+// Puma standard library for the Puma programming language
+//   as defined in the document "The Puma Programming Language Specification"
+//   available at https://github.com/ThePumaProgrammingLanguage
+//   
+// Copyright © 2024-2026 by Darryl Anthony Burchfield
+//
+//   Licensed under the Apache License, Version 2.0 (the "License") WITH LLVM-exception;
+//   you may not use this file except in compliance with the License.
+//   You may obtain a copy of the License at
+//       http://www.apache.org/licenses/LICENSE-2.0
+//
+//   Unless required by applicable law or agreed to in writing, software
+//   distributed under the License is distributed on an "AS IS" BASIS,
+//   WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+//   See the License for the specific language governing permissions and
+//   limitations under the License.
+
 #include "pch.h"
 #include "framework.h"
 #include "String.hpp"
@@ -63,6 +80,7 @@ namespace PumaType
 		}
 	}
 
+	// Constructs a String by copying or moving the ownership from another String.
 	String::String(String& source, bool moveOwner) noexcept
 		: String()
 	{
@@ -92,11 +110,13 @@ namespace PumaType
 		// Note: Character::ToString() returns a String, which will be a short string. Zero to four bytes.
 	}
 
+	// Destructor - releases the resources held by the String object.
 	String::~String() noexcept
 	{
 		release();
 	}
 
+	// Copy assignment operator - copies the content of another String into this String.
 	String& String::operator=(const String& source) noexcept
 	{
 		if (this == &source)
@@ -190,25 +210,28 @@ namespace PumaType
 		return String(temp, true); // Transfer ownership before the temporary is destroyed
 	}
 
-
+	// Returns true if this String is a short string (fits within the codeUnits array).
 	bool String::isShort() const noexcept
 	{
 		// A short string is identified by the LONG_FLAG bit not set (SHORT_FLAG) in the tag.
 		return (shortStr.tag & SHORT_MASK) == SHORT_FLAG;
 	}
 
+	// Returns true if this String is a long string (only applicable for long strings; short strings are value types and do not have an owner flag).
 	bool String::isLong() const noexcept
 	{
 		// A long string is identified by the LONG_FLAG bit set in the tag.
 		return (longStr.tag & LONG_MASK) == LONG_FLAG;
 	}
 
+	// Returns true if this String is a long owner (only applicable for long strings; short strings are value types and do not have an owner flag).
 	bool String::isLongOwner() const noexcept
 	{
 		// A long string is an owner if both the LONG_FLAG and OWNER_FLAG bits are set in the tag.
 		return (longStr.tag & LONG_OWNER_MASK) == LONG_OWNER_FLAG;
 	}
 
+	// Sets this String as an owner of its data (only applicable for long strings; short strings are value types and do not have an owner flag).
 	void String::SetOwner() noexcept
 	{
 		// Only applicable for long strings; short strings are value types (stored directly in the union).
@@ -220,6 +243,7 @@ namespace PumaType
 		// Short strings are value types and do not have an owner flag, so we do nothing for short strings.
 	}
 
+	// Sets this String as a borrower of its data (only applicable for long strings; short strings are value types and do not have an owner flag).
 	void String::SetBorrower() noexcept
 	{
 		// Only applicable for long strings; short strings are value types (stored directly in the union).
@@ -231,22 +255,26 @@ namespace PumaType
 		// Short strings are value types and do not have an owner flag, so we do nothing for short strings.
 	}
 
+	// Returns true if this String is an owner of its data (only applicable for long strings; short strings are value types and do not have an owner flag).
 	bool String::IsOwner() const noexcept
 	{
 		// Only applicable for long strings; short strings are value types (stored directly in the union).
 		return isLongOwner();
 	}
 
+	// Returns the length of the string in characters (code points).
 	uint32_t String::Length() const noexcept
 	{
 		uint32_t charCount = 0;
 		for (auto it = begin(); it != end(); ++it)
 		{
+			// Increment the character count for each code point in the string.
 			++charCount;
 		}
 		return charCount;
 	}
 
+	// Returns the size of the string in bytes.
 	size_t String::Size() const noexcept
 	{
 		return isShort()
@@ -254,18 +282,21 @@ namespace PumaType
 			: static_cast<size_t>(longStr.strSize);
 	}
 
+	// Returns an iterator to the first code point in the string for iteration.
 	Utf8CodePointIterator String::begin() const noexcept
 	{
 		const uint8_t* data = ToUTF8();
 		return Utf8CodePointIterator(data, data + Size());
 	}
 
+	// Returns an iterator to one past the last code point in the string for iteration.
 	Utf8CodePointIterator String::end() const noexcept
 	{
 		const uint8_t* end = ToUTF8() + Size();
 		return Utf8CodePointIterator(end, end);
 	}
 
+	// Returns the size of the String object itself in bytes (not the string data).
 	size_t String::SizeVar() const noexcept
 	{
 		return sizeof(String);
@@ -280,6 +311,7 @@ namespace PumaType
 		return isShort() ? shortStr.codeUnits : longStr.ptr;
 	}
 
+	// Releases the resources held by the String object, if it is a long owner.
 	void String::release() noexcept
 	{
 		if (isLongOwner() && longStr.ptr != nullptr)
@@ -290,6 +322,7 @@ namespace PumaType
 		packedStringUnion = {};
 	}
 
+	// Returns a new String that is a copy of this String.
 	String String::ToString() noexcept
 	{
 		// Create a new String with the same content as this one (copy constructor semantics).
