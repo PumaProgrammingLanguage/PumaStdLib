@@ -166,6 +166,9 @@ copy /Y "$(ProjectDir)Text.hpp" "$(USERPROFILE)\Puma\include\PumaFile\"</Command
     </ClCompile>
     <ClCompile Include="Text.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="InstructionsToAI.md" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>

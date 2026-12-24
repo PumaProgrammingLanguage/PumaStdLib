@@ -27,11 +27,11 @@
 namespace PumaType
 {
     // Base object type for the Puma programming language.
-    class object
+    class Object
     {
     public:
         // Virtual destructor for safe polymorphic deletion.
-        virtual ~object() noexcept = default;
+        virtual ~Object() noexcept = default;
 
         // Convert this object into a Puma String.
         virtual String ToString() const;

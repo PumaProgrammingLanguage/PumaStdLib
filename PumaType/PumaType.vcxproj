@@ -180,9 +180,10 @@ copy /Y "$(ProjectDir)Value.hpp" "$(USERPROFILE)\Puma\include\PumaType\"</Comman
     <ClCompile Include="Utf8CodePoints.cpp" />
     <ClCompile Include="Value.cpp" />
   </ItemGroup>
+  <ItemGroup>
+    <None Include="InstructionsToAI.md" />
+  </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
   </ImportGroup>
 </Project>
-
-

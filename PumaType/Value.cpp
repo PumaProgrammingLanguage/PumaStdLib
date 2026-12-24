@@ -23,12 +23,12 @@
 
 namespace PumaType
 {
-    String value::ToString() const noexcept
+    String Value::ToString() const noexcept
     {
         return String();
     }
 
-    void value::FromString(const String& source) noexcept
+    void Value::FromString(const String& source) noexcept
     {
         (void)source;
     }

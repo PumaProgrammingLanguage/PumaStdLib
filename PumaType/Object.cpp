@@ -23,12 +23,12 @@
 
 namespace PumaType
 {
-    String object::ToString() const
+    String Object::ToString() const
     {
         return String();
     }
 
-    void object::FromString(const String& source)
+    void Object::FromString(const String& source)
     {
         (void)source;
     }

@@ -27,7 +27,7 @@
 namespace PumaType
 {
     // Base value type for the Puma programming language.
-    struct value
+    struct Value
     {
     public:
         // Convert this value into a Puma String.
