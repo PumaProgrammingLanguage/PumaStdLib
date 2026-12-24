@@ -79,10 +79,12 @@
 copy /Y "$(TargetPath)" "$(USERPROFILE)\Puma\lib\$(Platform)\$(Configuration)\"
 if not exist "$(USERPROFILE)\Puma\include\PumaType\" mkdir "$(USERPROFILE)\Puma\include\PumaType"
 copy /Y "$(ProjectDir)Character.hpp" "$(USERPROFILE)\Puma\include\PumaType\"
+copy /Y "$(ProjectDir)Object.hpp" "$(USERPROFILE)\Puma\include\PumaType\"
 copy /Y "$(ProjectDir)String.hpp" "$(USERPROFILE)\Puma\include\PumaType\"
 copy /Y "$(ProjectDir)Utf8Char.hpp" "$(USERPROFILE)\Puma\include\PumaType\"
 copy /Y "$(ProjectDir)Utf8CodePointIterator.hpp" "$(USERPROFILE)\Puma\include\PumaType\"
-copy /Y "$(ProjectDir)Utf8CodePoints.hpp" "$(USERPROFILE)\Puma\include\PumaType\"</Command>
+copy /Y "$(ProjectDir)Utf8CodePoints.hpp" "$(USERPROFILE)\Puma\include\PumaType\"
+copy /Y "$(ProjectDir)Value.hpp" "$(USERPROFILE)\Puma\include\PumaType\"</Command>
     </PostBuildEvent>
   </ItemDefinitionGroup>
   <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
@@ -156,14 +158,17 @@ copy /Y "$(ProjectDir)Utf8CodePoints.hpp" "$(USERPROFILE)\Puma\include\PumaType\
   <ItemGroup>
     <ClInclude Include="Character.hpp" />
     <ClInclude Include="framework.h" />
+    <ClInclude Include="Object.hpp" />
     <ClInclude Include="pch.h" />
     <ClInclude Include="String.hpp" />
     <ClInclude Include="Utf8Char.hpp" />
     <ClInclude Include="Utf8CodePointIterator.hpp" />
     <ClInclude Include="Utf8CodePoints.hpp" />
+    <ClInclude Include="Value.hpp" />
   </ItemGroup>
   <ItemGroup>
     <ClCompile Include="Character.cpp" />
+    <ClCompile Include="Object.cpp" />
     <ClCompile Include="pch.cpp">
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">Create</PrecompiledHeader>
       <PrecompiledHeader Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">Create</PrecompiledHeader>
@@ -173,6 +178,7 @@ copy /Y "$(ProjectDir)Utf8CodePoints.hpp" "$(USERPROFILE)\Puma\include\PumaType\
     <ClCompile Include="String.cpp" />
     <ClCompile Include="Utf8CodePointIterator.cpp" />
     <ClCompile Include="Utf8CodePoints.cpp" />
+    <ClCompile Include="Value.cpp" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">
