@@ -1,6 +1,4 @@
 #include "String.hpp"
-#include "Utf8Char.hpp"
-#include "Utf8CodePoints.hpp"
 
 #include <cassert>
 #include <cstdint>
@@ -12,26 +10,15 @@ using namespace std::literals;
 
 static void check(std::string_view input, std::initializer_list<std::string_view> expected)
 {
-	const Utf8CharView chars{ input };
 	String string(input.data(), input.size());
-	const auto* data = reinterpret_cast<const uint8_t*>(input.data());
-	const Utf8CodePoints points{ std::basic_string_view<uint8_t>(data, input.size()) };
-	auto charIt = chars.begin();
 	auto stringIt = string.begin();
-	auto pointIt = points.begin();
 	for (const auto value : expected) {
-		assert(charIt != chars.end() && stringIt != string.end() && pointIt != points.end());
-		assert((*charIt).view() == value);
+		assert(stringIt != string.end());
 		const Character stringChar = *stringIt;
-		const Character pointChar = *pointIt;
 		assert(std::string_view(reinterpret_cast<const char*>(stringChar.ToUTF8()), stringChar.Size()) == value);
-		assert(std::string_view(reinterpret_cast<const char*>(pointChar.ToUTF8()), pointChar.Size()) == value);
-		++charIt;
 		++stringIt;
-		++pointIt;
 	}
-	assert(charIt == chars.end() && stringIt == string.end() && pointIt == points.end());
-	assert(chars.length() == expected.size());
+	assert(stringIt == string.end());
 	assert(string.Length() == expected.size());
 	assert(string.Size() == input.size());
 	assert(std::string_view(reinterpret_cast<const char*>(string.ToUTF8()), string.Size()) == input);
@@ -62,12 +49,12 @@ int main()
 	check("\xC2\0Z"sv, { r, "\0"sv, "Z"sv });
 	check("0123456789ABCDE\xC2Z"sv, { "0"sv, "1"sv, "2"sv, "3"sv, "4"sv, "5"sv, "6"sv, "7"sv, "8"sv, "9"sv, "A"sv, "B"sv, "C"sv, "D"sv, "E"sv, r, "Z"sv });
 
-	const Utf8CodePoints empty{ std::basic_string_view<uint8_t>{} };
+	const String empty;
 	assert(empty.begin() == empty.end());
-	Utf8CodePointIterator defaultIt;
-	assert(defaultIt == Utf8CodePointIterator{});
+	StringIterator defaultIt;
+	assert(defaultIt == StringIterator{});
 	++defaultIt;
-	assert(defaultIt == Utf8CodePointIterator{});
+	assert(defaultIt == StringIterator{});
 
 	for (unsigned int b = 0x80; b <= 0xFF; ++b) {
 		const char input[] = { static_cast<char>(static_cast<unsigned char>(b)), 'A' };

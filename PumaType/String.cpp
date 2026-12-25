@@ -283,17 +283,17 @@ namespace PumaType
 	}
 
 	// Returns an iterator to the first code point in the string for iteration.
-	Utf8CodePointIterator String::begin() const noexcept
+	StringIterator String::begin() const noexcept
 	{
 		const uint8_t* data = ToUTF8();
-		return Utf8CodePointIterator(data, data + Size());
+		return StringIterator(data, data + Size());
 	}
 
 	// Returns an iterator to one past the last code point in the string for iteration.
-	Utf8CodePointIterator String::end() const noexcept
+	StringIterator String::end() const noexcept
 	{
 		const uint8_t* end = ToUTF8() + Size();
-		return Utf8CodePointIterator(end, end);
+		return StringIterator(end, end);
 	}
 
 	// Returns the size of the String object itself in bytes (not the string data).

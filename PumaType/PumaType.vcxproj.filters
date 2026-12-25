@@ -30,13 +30,7 @@
     <ClInclude Include="Character.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
-    <ClInclude Include="Utf8CodePoints.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Utf8CodePointIterator.hpp">
-      <Filter>Header Files</Filter>
-    </ClInclude>
-    <ClInclude Include="Utf8Char.hpp">
+    <ClInclude Include="StringIterator.hpp">
       <Filter>Header Files</Filter>
     </ClInclude>
     <ClInclude Include="Object.hpp">
@@ -56,10 +50,7 @@
     <ClCompile Include="Character.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
-    <ClCompile Include="Utf8CodePoints.cpp">
-      <Filter>Source Files</Filter>
-    </ClCompile>
-    <ClCompile Include="Utf8CodePointIterator.cpp">
+    <ClCompile Include="StringIterator.cpp">
       <Filter>Source Files</Filter>
     </ClCompile>
     <ClCompile Include="Object.cpp">

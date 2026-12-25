@@ -23,7 +23,7 @@
 #pragma once
 
 #include "Character.hpp"
-#include "Utf8CodePointIterator.hpp"
+#include "StringIterator.hpp"
 #include <cstdint>
 #include <cstddef>
 #include <cstring>
@@ -82,9 +82,9 @@ namespace PumaType
         // get str size - length in bytes
         size_t Size() const noexcept;
 		// used in for loop iteration - returns an iterator to the first code point in the string
-        Utf8CodePointIterator begin() const noexcept;
+		StringIterator begin() const noexcept;
 		// used in for loop iteration - returns an iterator to one past the last code point in the string
-        Utf8CodePointIterator end() const noexcept;
+		StringIterator end() const noexcept;
         // get variable size - number of bytes used to store the variable
         size_t SizeVar() const noexcept;
 
