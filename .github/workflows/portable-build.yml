@@ -29,6 +29,24 @@ jobs:
           - runner: macos-15-intel
             preset: osx-x64-release
             configuration: Release
+          - runner: windows-11-arm
+            preset: win-arm64-debug
+            configuration: Debug
+          - runner: windows-11-arm
+            preset: win-arm64-release
+            configuration: Release
+          - runner: ubuntu-24.04-arm
+            preset: linux-arm64-debug
+            configuration: Debug
+          - runner: ubuntu-24.04-arm
+            preset: linux-arm64-release
+            configuration: Release
+          - runner: macos-15
+            preset: osx-arm64-debug
+            configuration: Debug
+          - runner: macos-15
+            preset: osx-arm64-release
+            configuration: Release
     runs-on: ${{ matrix.runner }}
     steps:
       - uses: actions/checkout@v7

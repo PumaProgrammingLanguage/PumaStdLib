@@ -11,6 +11,12 @@
 #include <system_error>
 #include <version>
 
+#if defined(PUMA_EXPECT_ARM64) && !defined(_M_ARM64) && !defined(__aarch64__) && !defined(__arm64__)
+#error Expected an ARM64 target
+#elif defined(PUMA_EXPECT_X64) && !defined(_M_X64) && !defined(__x86_64__)
+#error Expected an x64 target
+#endif
+
 namespace
 {
 	bool matches(const PumaType::String& value, const std::string& expected)

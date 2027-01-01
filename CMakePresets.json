@@ -5,14 +5,29 @@
     {
       "name": "win-x64",
       "hidden": true,
-      "binaryDir": "${sourceDir}/out/build/${presetName}"
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": { "PUMA_EXPECTED_RUNTIME_ID": "win-x64" }
+    },
+    {
+      "name": "win-arm64",
+      "hidden": true,
+      "architecture": "ARM64",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": { "PUMA_EXPECTED_RUNTIME_ID": "win-arm64" }
     },
     {
       "name": "linux-x64",
       "hidden": true,
       "generator": "Unix Makefiles",
       "binaryDir": "${sourceDir}/out/build/${presetName}",
-      "cacheVariables": { "CMAKE_CXX_COMPILER": "clang++" }
+      "cacheVariables": { "CMAKE_CXX_COMPILER": "clang++", "PUMA_EXPECTED_RUNTIME_ID": "linux-x64" }
+    },
+    {
+      "name": "linux-arm64",
+      "hidden": true,
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": { "CMAKE_CXX_COMPILER": "clang++", "PUMA_EXPECTED_RUNTIME_ID": "linux-arm64" }
     },
     {
       "name": "osx-x64",
@@ -21,8 +36,32 @@
       "binaryDir": "${sourceDir}/out/build/${presetName}",
       "cacheVariables": {
         "CMAKE_CXX_COMPILER": "clang++",
-        "CMAKE_OSX_ARCHITECTURES": "x86_64"
+        "CMAKE_OSX_ARCHITECTURES": "x86_64",
+        "PUMA_EXPECTED_RUNTIME_ID": "osx-x64"
       }
+    },
+    {
+      "name": "osx-arm64",
+      "hidden": true,
+      "generator": "Unix Makefiles",
+      "binaryDir": "${sourceDir}/out/build/${presetName}",
+      "cacheVariables": {
+        "CMAKE_CXX_COMPILER": "clang++",
+        "CMAKE_OSX_ARCHITECTURES": "arm64",
+        "PUMA_EXPECTED_RUNTIME_ID": "osx-arm64"
+      }
+    },
+    {
+      "name": "linux-arm64-debug",
+      "inherits": "linux-arm64",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" },
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "linux-arm64-release",
+      "inherits": "linux-arm64",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" },
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
     },
     {
       "name": "linux-x64-debug",
@@ -34,6 +73,18 @@
       "name": "linux-x64-release",
       "inherits": "linux-x64",
       "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Linux" },
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
+    },
+    {
+      "name": "osx-arm64-debug",
+      "inherits": "osx-arm64",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Darwin" },
+      "cacheVariables": { "CMAKE_BUILD_TYPE": "Debug" }
+    },
+    {
+      "name": "osx-arm64-release",
+      "inherits": "osx-arm64",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Darwin" },
       "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
     },
     {
@@ -49,6 +100,16 @@
       "cacheVariables": { "CMAKE_BUILD_TYPE": "Release" }
     },
     {
+      "name": "win-arm64-debug",
+      "inherits": "win-arm64",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    },
+    {
+      "name": "win-arm64-release",
+      "inherits": "win-arm64",
+      "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
+    },
+    {
       "name": "win-x64-debug",
       "inherits": "win-x64",
       "condition": { "type": "equals", "lhs": "${hostSystemName}", "rhs": "Windows" }
@@ -60,6 +121,12 @@
     }
   ],
   "buildPresets": [
+    { "name": "win-arm64-debug", "configurePreset": "win-arm64-debug", "configuration": "Debug" },
+    { "name": "win-arm64-release", "configurePreset": "win-arm64-release", "configuration": "Release" },
+    { "name": "linux-arm64-debug", "configurePreset": "linux-arm64-debug" },
+    { "name": "linux-arm64-release", "configurePreset": "linux-arm64-release" },
+    { "name": "osx-arm64-debug", "configurePreset": "osx-arm64-debug" },
+    { "name": "osx-arm64-release", "configurePreset": "osx-arm64-release" },
     { "name": "win-x64-debug", "configurePreset": "win-x64-debug", "configuration": "Debug" },
     { "name": "win-x64-release", "configurePreset": "win-x64-release", "configuration": "Release" },
     { "name": "linux-x64-debug", "configurePreset": "linux-x64-debug" },
@@ -68,6 +135,12 @@
     { "name": "osx-x64-release", "configurePreset": "osx-x64-release" }
   ],
   "testPresets": [
+    { "name": "win-arm64-debug", "configurePreset": "win-arm64-debug", "configuration": "Debug", "output": { "outputOnFailure": true } },
+    { "name": "win-arm64-release", "configurePreset": "win-arm64-release", "configuration": "Release", "output": { "outputOnFailure": true } },
+    { "name": "linux-arm64-debug", "configurePreset": "linux-arm64-debug", "output": { "outputOnFailure": true } },
+    { "name": "linux-arm64-release", "configurePreset": "linux-arm64-release", "output": { "outputOnFailure": true } },
+    { "name": "osx-arm64-debug", "configurePreset": "osx-arm64-debug", "output": { "outputOnFailure": true } },
+    { "name": "osx-arm64-release", "configurePreset": "osx-arm64-release", "output": { "outputOnFailure": true } },
     { "name": "win-x64-debug", "configurePreset": "win-x64-debug", "configuration": "Debug", "output": { "outputOnFailure": true } },
     { "name": "win-x64-release", "configurePreset": "win-x64-release", "configuration": "Release", "output": { "outputOnFailure": true } },
     { "name": "linux-x64-debug", "configurePreset": "linux-x64-debug", "output": { "outputOnFailure": true } },
