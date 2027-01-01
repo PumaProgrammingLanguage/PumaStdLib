@@ -1,5 +1,7 @@
 Projects for defining the Puma standard libraries.
 
+The current release version is recorded in `VERSION.txt`.
+
 ## Building the libraries
 
 CMake 3.21 or newer provides x64 presets for all supported platforms. Use the
