@@ -25,8 +25,6 @@
 
 namespace PumaFile
 {
-	errno_t errorCode = 0;
-
 	// Default constructor
 	Text::Text() noexcept
 		: handle(nullptr), adjustPosition(false)
@@ -70,7 +68,9 @@ namespace PumaFile
 		Close();
 
 		string native(path.ToUTF8(), path.ToUTF8() + path.Size());
+#if defined(_WIN32)
 		replace(native.begin(), native.end(), '/', '\\');
+#endif
 
 		const char* modeString = nullptr;
 		switch (mode)
@@ -101,15 +101,13 @@ namespace PumaFile
 		}
 
 #if defined(_MSC_VER)
-		// Use fopen_s on MSVC
 		FILE* tempHandle = nullptr;
-		if (errorCode = fopen_s(&tempHandle, native.c_str(), modeString) == 0) {
+		if (fopen_s(&tempHandle, native.c_str(), modeString) == 0) {
 			handle = tempHandle;
 		} else {
 			handle = nullptr;
 		}
 #else
-		// Use fopen on other compilers
 		handle = fopen(native.c_str(), modeString);
 #endif
 

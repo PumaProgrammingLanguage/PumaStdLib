@@ -22,6 +22,7 @@
 #include "Character.hpp"
 #include "String.hpp" // needed for Character::ToString()
 #include <cstddef>
+#include <cstring>
 
 namespace PumaType
 {
@@ -60,7 +61,7 @@ namespace PumaType
 		const uint8_t charSize = Size(data[0]); // 1..4
 
 		// Copy up to 4 bytes from the input data into the codeUnits array.
-		memcpy_s(codeUnits, sizeof(codeUnits), data, charSize);
+		std::memcpy(codeUnits, data, charSize);
 	}
 
 	Character::~Character() noexcept = default;

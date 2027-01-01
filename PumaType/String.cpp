@@ -20,7 +20,7 @@
 #include "pch.h"
 #include "framework.h"
 #include "String.hpp"
-#include <memory.h>
+#include <cstring>
 #include <new>
 
 namespace PumaType
@@ -59,7 +59,7 @@ namespace PumaType
 			if (dataSize > 0)
 			{
 				// Copy the string data into the codeUnits array.
-				memcpy_s(shortStr.codeUnits, sizeof(shortStr.codeUnits), data, dataSize);
+				std::memcpy(shortStr.codeUnits, data, dataSize);
 			}
 		}
 		else
@@ -68,7 +68,7 @@ namespace PumaType
 			if (buf != nullptr)
 			{
 				// Copy the string data into the newly allocated buffer.
-				memcpy_s(buf, dataSize, data, dataSize);
+				std::memcpy(buf, data, dataSize);
 				longStr.ptr = buf;
 				// Set as long string with ownership.
 				longStr.tag = LONG_OWNER_FLAG;
@@ -151,7 +151,7 @@ namespace PumaType
 			if (stringSize > 0)
 			{
 				// append the other string data into the codeUnits array starting at one beyond the current size.
-				memcpy_s(shortStr.codeUnits + Size(), sizeof(shortStr.codeUnits) - Size(), other.shortStr.codeUnits, other.Size());
+				std::memmove(shortStr.codeUnits + Size(), other.shortStr.codeUnits, other.Size());
 			}
 			else
 			{
@@ -170,9 +170,9 @@ namespace PumaType
 				if (newBuf != nullptr)
 				{
 					// Copy the existing string data into the new buffer.
-					memcpy_s(newBuf, stringSize, longStr.ptr, Size());
+					std::memcpy(newBuf, longStr.ptr, Size());
 					// Append the other string data into the new buffer.
-					memcpy_s(newBuf + Size(), stringSize - Size(), other.ToUTF8(), other.Size());
+					std::memcpy(newBuf + Size(), other.ToUTF8(), other.Size());
 					// Free the old buffer.
 					delete[] longStr.ptr;
 					// Update the pointer and size.
@@ -188,9 +188,9 @@ namespace PumaType
 				if (buf != nullptr)
 				{
 					// Copy the existing string data into the new buffer.
-					memcpy_s(buf, stringSize, ToUTF8(), Size());
+					std::memcpy(buf, ToUTF8(), Size());
 					// Append the other string data into the new buffer.
-					memcpy_s(buf + Size(), stringSize - Size(), other.ToUTF8(), other.Size());
+					std::memcpy(buf + Size(), other.ToUTF8(), other.Size());
 					longStr.ptr = buf;
 					longStr.tag = LONG_OWNER_FLAG;
 					longStr.strSize = static_cast<uint32_t>(stringSize);

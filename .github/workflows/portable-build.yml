@@ -1,0 +1,47 @@
+name: Portable libraries
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - runner: windows-latest
+            preset: win-x64-debug
+            configuration: Debug
+          - runner: windows-latest
+            preset: win-x64-release
+            configuration: Release
+          - runner: ubuntu-24.04
+            preset: linux-x64-debug
+            configuration: Debug
+          - runner: ubuntu-24.04
+            preset: linux-x64-release
+            configuration: Release
+          - runner: macos-15
+            preset: osx-arm64-debug
+            configuration: Debug
+          - runner: macos-15
+            preset: osx-arm64-release
+            configuration: Release
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake --preset ${{ matrix.preset }}
+      - name: Build
+        run: cmake --build --preset ${{ matrix.preset }} --parallel
+      - name: Test
+        run: ctest --preset ${{ matrix.preset }}
+      - name: Install
+        run: cmake --install "out/build/${{ matrix.preset }}" --config ${{ matrix.configuration }} --prefix "${{ runner.temp }}/puma"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: puma-${{ matrix.preset }}
+          path: ${{ runner.temp }}/puma
+          if-no-files-found: error
