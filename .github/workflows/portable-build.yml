@@ -23,11 +23,11 @@ jobs:
           - runner: ubuntu-24.04
             preset: linux-x64-release
             configuration: Release
-          - runner: macos-15
-            preset: osx-arm64-debug
+          - runner: macos-15-intel
+            preset: osx-x64-debug
             configuration: Debug
-          - runner: macos-15
-            preset: osx-arm64-release
+          - runner: macos-15-intel
+            preset: osx-x64-release
             configuration: Release
     runs-on: ${{ matrix.runner }}
     steps:
