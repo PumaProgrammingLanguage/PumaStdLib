@@ -31,7 +31,7 @@ jobs:
             configuration: Release
     runs-on: ${{ matrix.runner }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Configure
         run: cmake --preset ${{ matrix.preset }}
       - name: Build
@@ -40,7 +40,7 @@ jobs:
         run: ctest --preset ${{ matrix.preset }}
       - name: Install
         run: cmake --install "out/build/${{ matrix.preset }}" --config ${{ matrix.configuration }} --prefix "${{ runner.temp }}/puma"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: puma-${{ matrix.preset }}
           path: ${{ runner.temp }}/puma
